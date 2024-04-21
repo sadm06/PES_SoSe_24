@@ -13,7 +13,6 @@
 #include "stm32f4xx.h"
 
 /* Digit-Type definition */
-
 typedef enum {
 	ESD_DIGIT_0,
 	ESD_DIGIT_1,
@@ -28,7 +27,6 @@ typedef enum {
 } esd_digit_t;
 
 /* Position-Type definition */
-
 typedef enum {
 	ESD_POSITION_1,
 	ESD_POSITION_2,
@@ -37,8 +35,8 @@ typedef enum {
 	ESD_POSITION_ALL
 } esd_position_t;
 
+/* Function prototypes */
 void esd_init(void);
 void esd_show_digit(esd_digit_t digit, esd_position_t pos);
-
 
 #endif /* ESD_ESD_H_ */
