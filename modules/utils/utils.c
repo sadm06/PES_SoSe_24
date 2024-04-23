@@ -1,25 +1,41 @@
 /**
- * @file   utils.h
+ * @file   utils.c
  * @author: abkc67 & sadm06
  * @version: 1.0
  * @date: 21.04.2024
  *
- * This module is for general functions for different tasks.
+ * @brief This module is for general functions for different tasks.
  */
 
 #include <utils/utils.h>
 #include "stm32f4xx.h"
 
+
+/**
+ * @brief Delays the running programme for a given time in ms.
+ * @param	t	Amount of a time in ms.
+ * @rvalue None
+ */
 void utils_delay_ms(uint32_t t) {
-	HAL_Init();
 	HAL_Delay(t);
 }
 
+/**
+ * @brief Simultaneously sets and resets pins on a given port.
+ * @param	GPIOx	 The port on which pins are to be set or reset.
+ * @param 	pattern	 The bit pattern to be stored in the output data register of the given port.
+ * @rvalue  None
+ */
 void utils_gpio_port_write(GPIO_TypeDef* GPIOx, uint16_t pattern){
 	GPIOx->ODR = pattern;
 }
 
-uint32_t utils_gpio_port_read(GPIO_TypeDef* GPIOx){
+/**
+ * @brief Reads the pins of the specified port.
+ * @param	GPIOx	The port whose pins are to be read.
+ * @rvalue  The bit pattern to read from the input data register of the given port.
+ */
+uint16_t utils_gpio_port_read(GPIO_TypeDef* GPIOx){
 	uint16_t pattern;
 	pattern = GPIOx->IDR;
 	return pattern;

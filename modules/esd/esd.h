@@ -4,7 +4,7 @@
  * @version: 1.0
  * @date: 18.04.2024
  *
- * This module is for controlling 8-Segment display.
+ * @brief This module is for controlling 8-Segment display.
  */
 
 #ifndef ESD_ESD_H_

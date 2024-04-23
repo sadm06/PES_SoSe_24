@@ -1,12 +1,13 @@
 /**
   ******************************************************************************
   * @file    	main.c
-  * @author		Florian von Zabiensky
+  * @author		abkc67 & sadm06
   * @version 	V1.0
-  * @date		14.03.2019
-  * @brief  	Template using the LCD
+  * @date		18.04.2024
+  * @brief  	abgabe1 - ESD-Counter
   ******************************************************************************
 */
+
 
 
 #include <esd/esd.h>
@@ -16,6 +17,7 @@
 
 int main(void)
 {
+	HAL_Init();
 	esd_init();
 
 	while(1) {

@@ -4,14 +4,16 @@
  * @version: 1.0
  * @date: 18.04.2024
  *
- * This module is for controlling 8-Segment display.
+ * @brief This module is for controlling 8-Segment display.
  */
 
 #include <esd/esd.h>
 #include "stm32f4xx.h"
 
 /**
- * Initializes the 8-Segment Display
+ * @brief Initializes the 8-Segment Display
+ * @param None
+ * @rvalue None
  */
 void esd_init(void){
 
@@ -45,6 +47,7 @@ void esd_init(void){
  * Shows a given digit at a given position.
  * @param	digit	The digit to show
  * @param 	pos		The position on display
+ * @rvalue None
  */
 void esd_show_digit(esd_digit_t digit, esd_position_t pos){
 
