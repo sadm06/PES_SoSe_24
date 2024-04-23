@@ -36,6 +36,6 @@ int main(void)
 		counter--;
 		utils_delay_ms(1000);
 
-		if(counter<0) break;
+		if(counter<1) break;
 	}
 }
