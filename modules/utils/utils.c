@@ -36,8 +36,6 @@ void utils_gpio_port_write(GPIO_TypeDef* GPIOx, uint16_t pattern){
  * @rvalue  The bit pattern to read from the input data register of the given port.
  */
 uint16_t utils_gpio_port_read(GPIO_TypeDef* GPIOx){
-	uint16_t pattern;
-	pattern = GPIOx->IDR;
-	return pattern;
+	return GPIOx->IDR;;
 }
 

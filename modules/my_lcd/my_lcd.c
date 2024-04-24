@@ -1,10 +1,11 @@
-/*
- * my_lcd.c
+/**
+ * @file   my_lcd.h
+ * @author: abkc67 & sadm06
+ * @version: 1.0
+ * @date: 23.04.2024
  *
- *  Created on: Apr 23, 2024
- *      Author: anujc
+ * @brief This module is an interfact to the lcd library.
  */
-
 
 
 #include <lcd/lcd.h>
@@ -12,22 +13,87 @@
 #include <stdio.h>
 
 
+/**
+ * @brief Initializes the LCD
+ * @param None
+ * @rvalue None
+ */
 void my_lcd_init(void) {
-
 	lcd_init();
-
 }
 
-void my_lcd_draw_digit_at_line(uint16_t digit, size_t num_digit, uint8_t line, uint16_t color, uint16_t size, uint16_t background_color){
+/**
+ * @brief 	Draws a number as text at a given line.
+ * @param	number		The number to draw
+ * @param 	num_digit 	The number of digits
+ * @param 	line		The line on the screen
+ * @param	color		The text color
+ * @param	size		The text size
+ * @param	background_color	The background color
+ * @rvalue None
+ */
+void my_lcd_draw_digit_at_line(uint16_t number, uint8_t line, uint16_t color, uint16_t size, uint16_t background_color){
 
-
-	char buff[64];
-	snprintf(buff, num_digit, "%d", digit);
+	int required_size = snprintf(NULL, 0, "%d", number);
+	char buff[required_size+1];
+	sprintf(buff, "%d", number);
 	lcd_draw_text_at_line(buff, line, color, size, background_color);
-
 }
 
-void my_lcd_clear_screen(){
+/**
+ * @brief 	Draws a number as text at a given position.
+ * @param	number		The number to draw
+ * @param 	num_digit 	The number of digits
+ * @param 	x			The x coordinate on the screen
+ * @param	y			The y coordinate on the screen
+ * @param	color		The text color
+ * @param	size		The text size
+ * @param	background_color	The background color
+ * @rvalue None
+ */
+void my_lcd_draw_digit_at_coord(uint16_t number, uint16_t x, uint16_t y, uint16_t color, uint16_t size, uint16_t background_color){
+	int required_size = snprintf(NULL, 0, "%d", number);
+	char buff[required_size+1];
+	sprintf(buff, "%d", number);
+	lcd_draw_text_at_coord(buff, x, y, color, size, background_color);
+}
+
+/**
+ * @brief 			Draws a horizontal rectangle to the screen.
+ * @param x			The x coordinate of the left-down corner
+ * @param y			The y coordinate of the left-down corner
+ * @param width		The width of the rectangle
+ * @param height	The height of the rectangle
+ * @param value		The proportion of rectangle filled with color (1-1000)
+ * @param color		The color of the rectangle
+ * @param bgcolor	The color with which the other part of the rectangle is filled
+ * @rvalue None
+ * @note 			If the width is smaller than the height, these are swapped.
+ * 					If the upper left corner is smaller than 0, it is taken as 0
+ */
+void my_lcd_draw_baargraph(uint16_t x, uint16_t y, uint16_t width, uint16_t height, uint16_t value, uint16_t color, uint16_t bgcolor ){
+	uint16_t w_h;
+	if(width<height){
+		w_h = height;
+		height = width;
+		width = w_h;
+	}
+	uint16_t y_1 = y-height;
+	if((y-height)<0) y_1 = 0;
+	uint16_t width_1 = (uint16_t)width*value/1000;
+	uint16_t width_2 = width-width_1;
+	uint16_t x_2 = x + width_1;
+
+	ILI9341_Draw_Filled_Rectangle_Coord(x, y_1, x_2, y, color);
+	ILI9341_Draw_Filled_Rectangle_Coord(x_2, y_1, x_2+width_2, y, bgcolor);
+}
+
+/**
+ * @brief Fills the screen with a WHITE color. So clears all.
+ * @param None
+ * @rvalue None
+ */
+void my_lcd_clear_screen(void){
 	lcd_fill_screen(WHITE);
 }
 

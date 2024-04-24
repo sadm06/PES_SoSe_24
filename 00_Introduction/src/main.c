@@ -62,17 +62,6 @@ int main(void)
 	HAL_GPIO_TogglePin(GPIOG, GPIO_PIN_14);
 
 
-
-
-
-	/* Initialization of the LCD */
-	// lcd_init();
-
-	/* Draw text to LCD */
-	// lcd_draw_text_at_line("   Hello World!", 4, RED, 2, WHITE);
-	// lcd_draw_text_at_line("    Welcome to", 6, GREEN, 2, WHITE);
-	// lcd_draw_text_at_line("       PES", 8, BLUE, 2, WHITE);
-
 	while(1) {
 
 	}

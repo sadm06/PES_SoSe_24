@@ -14,19 +14,27 @@
 #include <utils/utils.h>
 #include "stm32f4xx.h"
 
+/*  Variable declaration for the position and digit on ESD */
 volatile int position = ESD_POSITION_1;
 volatile int digit = ESD_DIGIT_0;
 
 int main(void)
 {
 	HAL_Init();
+
+	/* Initialization of the ESD */
 	esd_init();
+	/* Initialization of the joystick */
 	joystick_init();
 
 	while(1) {
 
 		utils_delay_ms(250);
+
+		/* initial value (0) on first position of ESD */
 		esd_show_digit(digit,position);
+
+		/* Read pins from joystick and increment or decrement digits and position accordingly on ESD  */
 		if(joystick_read()==JOYSTICK_PIN_UP){
 			digit++;
 			if(digit == 10){
@@ -56,6 +64,7 @@ int main(void)
 			continue;
 		}
 
+		/* if the joystick is pressed and the current value is greater than 0, then the counter starts */
 		if(joystick_read()==JOYSTICK_PIN_PRESS){
 			if(digit > 0){
 				int dg = digit;
