@@ -97,3 +97,29 @@ void my_lcd_clear_screen(void){
 	lcd_fill_screen(WHITE);
 }
 
+
+
+/**
+ * @brief 			Draws a horizontal line and vertical line to show the cross.
+ * @param center_x  The center coordinate of cross on x axis
+ * @param center_y  The center coordinate of cross on y axis
+ * @param size	    The size of cross in pixel
+ * @param color		The color of the cross
+ * @rvalue          None
+ * @note            center_x and center_y must be at least half of the size
+ */
+
+void draw_cross(uint16_t center_x, uint16_t center_y, uint16_t size, uint16_t color) {
+
+	//  horizontal line
+    for (int i = center_x - size / 2; i <= center_x + size / 2; i++) {
+        lcd_draw_pixel(i, center_y, color);
+    }
+
+    //  vertical line
+    for (int j = center_y - size / 2; j <= center_y + size / 2; j++) {
+        lcd_draw_pixel(center_x, j, color);
+    }
+}
+
+

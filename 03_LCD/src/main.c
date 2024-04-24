@@ -60,29 +60,7 @@ int main(void)
 
 		/* Draw a Cross - 100X100 */
 		/* draw pixel at a given position*/
-		my_lcd_clear_screen();
-		lcd_draw_pixel(x,y, GREEN);
-
-		/* change the direction of draw */
-		if(cross_change){
-			y += 1;
-			x -= 1;
-		}
-
-		/* draw pixel in first direction */
-		if(!cross_change){
-			x += 1;
-			y += 1;
-		}
-
-		/* end of drawing in first direction */
-		if(x == 110){
-			cross_change = true;
-			x = 109;
-			y = 10;
-		}
-		/* stop by end of drawing*/
-		//if(x<10) break;
+		draw_cross(120, 160, 100, RED);
 
 	}
 }
