@@ -10,6 +10,7 @@
 #include <esd/esd.h>
 #include "stm32f4xx.h"
 
+
 /**
  * @brief Initializes the 8-Segment Display
  * @param None

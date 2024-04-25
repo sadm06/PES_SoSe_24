@@ -17,14 +17,14 @@
 #include "stm32f4xx.h"
 
 /*  Variable declaration for the counter value */
-volatile int counter = 10;
+volatile int counter = 1000;
 
 /* declaration of check flags for display clear and cross*/
 volatile bool clr_flag = true;
 volatile bool cross_change = false;
 
 /* Variable declaration for the bar indicator and cross-position */
-volatile uint16_t value = 1000;
+volatile uint16_t value = 100;
 volatile uint16_t x = 10;
 volatile uint16_t y = 10;
 

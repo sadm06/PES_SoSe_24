@@ -75,8 +75,6 @@ int main(void)
 				}
 				digit = dg;
 				continue;
-			} else {
-				continue;
 			}
 		}
 	}
