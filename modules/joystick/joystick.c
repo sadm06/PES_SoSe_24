@@ -1,10 +1,21 @@
 /**
+ *******************************************************************************
  * @file   joystick.c
  * @author: abkc67 & sadm06
- * @version: 1.0
+ * @version: V1.0
  * @date: 22.04.2024
- *
  * @brief This module is used to control the joystick on the Waveshare board.
+ ==============================================================================
+                    ##### resources used #####
+	GPIO: Like described in the port- and pin-map in joystik.h (#define JOYSTICK_PORT_*, JOYSTICK_PIN_*)
+  ==============================================================================
+                     ##### Usage: #####
+    (#) Call 'joystick_init()' function to initialize the module.
+    (#) Call 'joystick_read()' to read input from joystick.
+    (#) Detect active bits by bitwise-compare result to JOYSTICK_PIN_UP, _LEFT, ...-Defines.
+  ==============================================================================
+  @endverbatim
+ *******************************************************************************
  */
 
 

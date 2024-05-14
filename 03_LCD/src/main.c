@@ -60,7 +60,7 @@ int main(void)
 
 		/* Draw a Cross - 100X100 */
 		/* draw pixel at a given position*/
-		draw_cross(120, 160, 100, RED);
+		my_lcd_draw_cross(120, 160, 100, RED);
 
 	}
 }

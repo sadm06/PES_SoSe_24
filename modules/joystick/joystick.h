@@ -1,10 +1,11 @@
 /**
+ *******************************************************************************
  * @file   joystick.h
  * @author: abkc67 & sadm06
- * @version: 1.0
+ * @version: V1.0
  * @date: 22.04.2024
- *
  * @brief This module is used to control the joystick on the Waveshare board.
+ *******************************************************************************
  */
 
 #ifndef JOYSTICK_JOYSTICK_H_

@@ -1,10 +1,24 @@
 /**
+ *******************************************************************************
  * @file   my_lcd.h
  * @author: abkc67 & sadm06
  * @version: 1.0
  * @date: 23.04.2024
- *
  * @brief This module is an interfact to the lcd library.
+  ==============================================================================
+                    ##### resources used #####
+
+  ==============================================================================
+                     ##### Usage: #####
+    (#) Call 'my_lcd_init()' function to initialize the module.
+    (#) Call 'my_lcd_draw_digit_at_line(...)' to show given digit on LCD in given line.
+    (#) Call 'my_lcd_draw_digit_at_coord(...)' to show given digit on LCD at given position.
+    (#) Call 'my_lcd_draw_baargraph(...)' to draw a rectangle given digit on LCD at given position.
+    (#) Call 'my_lcd_clear_screen()' to clear LCD.
+    (#) Call 'my_lcd_draw_cross(...)' to draw a cross on LCD
+  ==============================================================================
+  @endverbatim
+ *******************************************************************************
  */
 
 
@@ -57,7 +71,7 @@ void my_lcd_draw_digit_at_line(uint16_t number, uint8_t line, uint16_t color, ui
 void my_lcd_draw_digit_at_coord(uint16_t number, uint16_t x, uint16_t y, uint16_t color, uint16_t size, uint16_t background_color){
 	int required_size = snprintf(NULL, 0, "%d", number);
 	char buff[required_size+1];
-	sprintf(buff, "%d", number);
+	sprintf(buff, "%4d", number);
 	lcd_draw_text_at_coord(buff, x, y, color, size, background_color);
 }
 
@@ -112,7 +126,7 @@ void my_lcd_clear_screen(void){
  * @note            center_x and center_y must be at least half of the size
  */
 
-void draw_cross(uint16_t center_x, uint16_t center_y, uint16_t size, uint16_t color) {
+void my_lcd_draw_cross(uint16_t center_x, uint16_t center_y, uint16_t size, uint16_t color) {
 
 	//  horizontal line
     for (int i = center_x - size / 2; i <= center_x + size / 2; i++) {

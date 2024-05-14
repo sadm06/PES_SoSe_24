@@ -1,10 +1,20 @@
 /**
+ *******************************************************************************
  * @file   utils.c
  * @author: abkc67 & sadm06
- * @version: 1.0
+ * @version: V1.0
  * @date: 21.04.2024
- *
  * @brief This module is for general functions for different tasks.
+  ==============================================================================
+                    ##### resources used #####
+  ==============================================================================
+                     ##### Usage: #####
+    (#) Call 'utils_delay_ms(uint32_t t)' function to delay in given ms.
+    (#) Call 'utils_gpio_port_write(...)' to write given bit-Pattern in ODR of given GPIO.
+    (#) Call 'utils_gpio_port_read(...)' to read the IDR of given GPIO.
+  ==============================================================================
+  @endverbatim
+ *******************************************************************************
  */
 
 #include <utils/utils.h>
@@ -36,6 +46,6 @@ void utils_gpio_port_write(GPIO_TypeDef* GPIOx, uint16_t pattern){
  * @rvalue  The bit pattern to read from the input data register of the given port.
  */
 uint16_t utils_gpio_port_read(GPIO_TypeDef* GPIOx){
-	return GPIOx->IDR;;
+	return 0xFFFF & GPIOx->IDR;
 }
 

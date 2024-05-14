@@ -1,10 +1,11 @@
 /**
+ *******************************************************************************
  * @file   utils.h
  * @author: abkc67 & sadm06
- * @version: 1.0
+ * @version: V1.0
  * @date: 21.04.2024
- *
  * @brief This module is for general functions for different tasks.
+ *******************************************************************************
  */
 
 #ifndef UTILS_UTILS_H_

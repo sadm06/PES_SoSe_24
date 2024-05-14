@@ -1,10 +1,23 @@
 /**
+ *******************************************************************************
  * @file   esd.c
  * @author: abkc67 & sadm06
- * @version: 1.0
+ * @version: V1.0
  * @date: 18.04.2024
- *
  * @brief This module is for controlling 8-Segment display.
+ * @verbatim
+  ==============================================================================
+                    ##### resources used #####
+	GPIO: Port D and PINs 0-1-4-5-6-7-11-12-14-15
+		  Port E and PINs 7-11-12
+  ==============================================================================
+                     ##### Usage: #####
+    (#) Call 'esd_init()' function to initialize the module.
+    (#) Call 'esd_show_digit(esd_digit_t digit, esd_position_t pos)' function to write given digit on given segment of display.
+    (#) digit and position - enumaretes defined in esd.h
+  ==============================================================================
+  @endverbatim
+ *******************************************************************************
  */
 
 #include <esd/esd.h>

@@ -17,6 +17,7 @@ int main(void)
 {
 	HAL_Init();
 
+
 	/* Activation of Clock for Port-G */
 	__HAL_RCC_GPIOG_CLK_ENABLE();
 
