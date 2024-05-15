@@ -25,6 +25,7 @@ static ADC_HandleTypeDef ADC1_handle_structure;
 static ADC_HandleTypeDef ADC2_handle_structure;
 
 
+
 void potis_init(void){
 	__HAL_RCC_GPIOA_CLK_ENABLE();
 	__HAL_RCC_ADC1_CLK_ENABLE();
@@ -93,19 +94,13 @@ uint32_t potis_get_value(uint8_t poti_num){
 	case 2:
 		hadc = ADC2_handle_structure;
 		break;
-	default:
-		return ERROR;
 	}
 
 	HAL_ADC_Start(&hadc);
-	HAL_StatusTypeDef ret = HAL_ADC_PollForConversion(&hadc, 1000);
-	if(ret != HAL_TIMEOUT){
+	if(HAL_ADC_PollForConversion(&hadc, 1000) != HAL_TIMEOUT){
 		uint32_t ADC_val = HAL_ADC_GetValue(&hadc);
 		HAL_ADC_Stop(&hadc);
 		return ADC_val;
-	} else {
-		return ERROR;
 	}
-
 }
 
