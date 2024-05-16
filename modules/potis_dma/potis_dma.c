@@ -219,11 +219,8 @@ HAL_StatusTypeDef potis_dma_init_start_circular(){
  * @brief Gets mean of the 100 ADC_val for corresponding the voltage divider (Poti)
  * @param poti_num Number of voltage dividers (Potis) (POTI_1-POTI_2)
  * @rvalue ADC_val Value of ADC for given voltage divider (Poti)
- * @note if poti_num is given different from POTI_1 or POTI_2 returns ADC_VALUE_ERROR
  */
 uint32_t potis_dma_get_mean_value(uint8_t poti_num){
-	if(poti_num != POTI_1 || POTI_2) return ADC_VALUE_ERROR;
-
 	uint32_t sum = 0;
 	int start_index = (poti_num == POTI_1) ? 0 : 100;
     for (int i = start_index; i < start_index + SAMPLES_COUNT; i++) {
