@@ -106,7 +106,6 @@ void potis_init(void){
 uint32_t potis_get_value(uint8_t poti_num){
 
 	ADC_HandleTypeDef hadc;
-	int poti_index;
 	uint32_t ADC_val = 0;
 
 	switch(poti_num) {
