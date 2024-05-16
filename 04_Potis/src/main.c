@@ -36,9 +36,11 @@ int main(void)
 
 	while(1) {
 		/* gets ADC value for given voltage dividers (Potis)*/
-		ADC_val[0] = potis_get_value(1);
-		ADC_val[1] = potis_get_value(2);
-		if(ADC_val[0] != ERROR || ADC_val[1] != ERROR ){
+		ADC_val[0] = potis_get_value(POTI_1);
+		ADC_val[1] = potis_get_value(POTI_2);
+
+		/* by HAL_Timeout return the function ADC_VALUE_ERROR */
+		if(ADC_val[0] < ADC_VALUE_ERROR || ADC_val[1] < ADC_VALUE_ERROR ){
 
 			/* calculates the voltage from ADC value */
 			ADC_volt[0] = (ADC_val[0] * MAX_VOLT)/MAX_ADC_VALUE;
@@ -55,7 +57,6 @@ int main(void)
 			my_lcd_draw_digit_at_coord(ADC_volt[1], 10, 100, BLUE, 2, WHITE);
 			my_lcd_draw_baargraph(10, 145, 200, 25, value_2, BLUE, WHITE);
 
-			utils_delay_ms(1000);
 		}
 	}
 }

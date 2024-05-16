@@ -8,7 +8,7 @@
  * 		  to get the Analog-Value of voltage dividers (Potis).
  ==============================================================================
                     ##### resources used #####
-	GPIO: Like described in the port- and pin-map in potis.h (#define JOYSTICK_PORT_*, JOYSTICK_PIN_*)
+	GPIO: Like described in the port- and pin-map in potis.h (#define POTIS_PORT*, POTI_PIN_1* ...)
   ==============================================================================
                      ##### Usage: #####
     (#) Call 'potis_init()' function to initialize the voltage dividers (Potis) and ADCs.
@@ -23,6 +23,7 @@
 #include <potis/potis.h>
 #include "stm32f4xx.h"
 
+/* definition of Handle Structure for ADCs */
 static ADC_HandleTypeDef ADC1_handle_structure;
 static ADC_HandleTypeDef ADC2_handle_structure;
 
@@ -95,31 +96,37 @@ void potis_init(void){
 
 /**
  * @brief gets the ADC_value for given voltage dividers (Potis)
- * @param poti_num Number of voltage dividers (Potis) (1-2)
+ * @param poti_num Number of voltage dividers (Potis) (POTI_1-POTI_2)
  * @rvalue ADC_val The ADC_value for voltage dividers (Potis)
  *
- * @note it is for non-continuousMode implemented.
- * Starts and Stops ADC by each call.
+ * @note It is for non-continuousMode implemented.
+ *       Starts and Stops ADC by each call.
+ * @note If poti_num is given different from POTI_1 or POTI_2 returns ADC_VALUE_ERROR
  */
 uint32_t potis_get_value(uint8_t poti_num){
 
 	ADC_HandleTypeDef hadc;
 	int poti_index;
+	uint32_t ADC_val = 0;
 
 	switch(poti_num) {
-	case 1:
+	case POTI_1:
 		hadc = ADC1_handle_structure;
 		break;
-	case 2:
+	case POTI_2:
 		hadc = ADC2_handle_structure;
 		break;
+	default:
+		return ADC_VALUE_ERROR;
 	}
 
 	HAL_ADC_Start(&hadc);
 	if(HAL_ADC_PollForConversion(&hadc, 1000) != HAL_TIMEOUT){
-		uint32_t ADC_val = HAL_ADC_GetValue(&hadc);
-		HAL_ADC_Stop(&hadc);
-		return ADC_val;
+		ADC_val = HAL_ADC_GetValue(&hadc);
+	} else {
+		return ADC_VALUE_ERROR;
 	}
+	HAL_ADC_Stop(&hadc);
+	return ADC_val;
 }
 
