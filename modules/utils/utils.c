@@ -18,7 +18,11 @@
  */
 
 #include <utils/utils.h>
+#include <timer/timer.h>
 #include "stm32f4xx.h"
+
+#define DIVIDER 10000
+#define PERIOD 10000
 
 
 /**
@@ -27,7 +31,18 @@
  * @rvalue None
  */
 void utils_delay_ms(uint32_t t) {
-	HAL_Delay(t);
+
+	uint32_t elapsed_time = 0;
+	timer1_init(DIVIDER,PERIOD);
+	timer_start(TIMER_1);
+
+	while(1){
+		if(timer_get_value(TIMER_1)== 9999){
+			elapsed_time += 1000;
+			if(elapsed_time == t) exit();
+		}
+	}
+	//HAL_Delay(t);
 }
 
 /**

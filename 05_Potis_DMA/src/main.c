@@ -30,17 +30,17 @@ int main(void)
 	my_lcd_init();
 
 	/* Initialization and start of the Potis_dma */
-	HAL_Status = potis_dma_init_start_circular();
-	//HAL_Status = potis_dma_init_start();
+	//HAL_Status = potis_dma_init_start_circular();
+	HAL_Status = potis_dma_init_start();
 
 	while(1) {
 		if(HAL_Status != HAL_ERROR){
 
 			/* gets ADC value/mean ADC value for given voltage dividers (Potis)*/
-			ADC_val[0] = potis_dma_get_mean_value(POTI_1);
-			//ADC_val[0] = potis_dma_get_value(POTI_1);
-			ADC_val[1] = potis_dma_get_mean_value(POTI_2);
-			//ADC_val[1] = potis_dma_get_value(POTI_2);
+			//ADC_val[0] = potis_dma_get_mean_value(POTI_1);
+			ADC_val[0] = potis_dma_get_value(POTI_1);
+			//ADC_val[1] = potis_dma_get_mean_value(POTI_2);
+			ADC_val[1] = potis_dma_get_value(POTI_2);
 
 			/* by giving poti_num different from POTI_1 or POTI_2 returns the function ADC_VALUE_ERROR */
 
