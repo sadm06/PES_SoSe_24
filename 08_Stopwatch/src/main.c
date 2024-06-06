@@ -38,14 +38,17 @@ int main(void) {
     	if (started == 1 && stopped == 0){
         	overlap = __HAL_TIM_GET_COUNTER(&htim1)/100;
     	}
-    	my_lcd_draw_digit_at_coord(min, 10, 20, BLACK, 2, WHITE);
-    	my_lcd_draw_digit_at_coord(sec, 60, 20, BLACK, 2, WHITE);
-    	my_lcd_draw_digit_at_coord(overlap, 105, 20, BLACK, 1, WHITE);
+    	my_lcd_draw_digit_at_coord(min, 30, 20, BLACK, 2, WHITE);
+    	my_lcd_draw_digit_at_coord(sec, 80, 20, BLACK, 2, WHITE);
+    	my_lcd_draw_digit_at_coord(overlap, 125, 20, BLACK, 1, WHITE);
+
+    	lcd_draw_text_at_coord("-------------------------", 0, 35, BLACK, 2, WHITE);
+
     	if(round_cnt == 1){
     		round_cnt = 0;
-        	my_lcd_draw_digit_at_coord(rounds[i-1][0], 10, (i+1)*30, BLACK, 2, WHITE);
-        	my_lcd_draw_digit_at_coord(rounds[i-1][1], 60, (i+1)*30, BLACK, 2, WHITE);
-        	my_lcd_draw_digit_at_coord(rounds[i-1][2], 105, (i+1)*30, BLACK, 1, WHITE);
+        	my_lcd_draw_digit_at_coord(rounds[i-1][0], 30, (i+1)*40, BLACK, 2, WHITE);
+        	my_lcd_draw_digit_at_coord(rounds[i-1][1], 80, (i+1)*40, BLACK, 2, WHITE);
+        	my_lcd_draw_digit_at_coord(rounds[i-1][2], 125, (i+1)*40, BLACK, 1, WHITE);
     	}
     }
 }
