@@ -47,30 +47,29 @@ int main(void)
 	/* Initialization of the LCD */
 	my_lcd_init();
 
-	//timer1_init();
-	//timer_start(TIMER_1);
-	//timer2_init();
-	//timer_start(TIMER_2);
+	timer1_init(MIN_DIVIDER,PERIOD);
+	timer_start(TIMER_1);
+	timer2_init(20000,PERIOD);
+	timer_start(TIMER_2);
 
 	/* Draw text to LCD */
 
-
 	while(1) {
 
-		//uint16_t time1 = timer_get_value(TIMER_1);
-		//my_lcd_draw_digit_at_line(time1, 2, BLACK, 2, WHITE);
+		uint16_t time1 = timer_get_value(TIMER_1);
+		my_lcd_draw_digit_at_line(time1, 2, BLACK, 2, WHITE);
 
 
-		//uint16_t time2 = timer_get_value(TIMER_2);
-		//my_lcd_draw_digit_at_line(time2, 6, BLACK, 2, WHITE);
+		uint16_t time2 = timer_get_value(TIMER_2);
+		my_lcd_draw_digit_at_line(time2, 6, BLACK, 2, WHITE);
 
 		//HAL_Delay(500);
-
+		/*
 		ADC_val = potis_get_value(POTI_1);
 		if(ADC_val < ADC_VALUE_ERROR){
 			divider = calculate_prescaler(ADC_val);
 			timer_set_prescaler(TIMER_1,divider);
 
-		}
+		}*/
 	}
 }

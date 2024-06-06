@@ -22,7 +22,7 @@
 /* Private variables ---------------------------------------------------------*/
 /* Private function prototypes -----------------------------------------------*/
 /* Private functions ---------------------------------------------------------*/
-
+extern TIM_HandleTypeDef htim1;
 /******************************************************************************/
 /*            	  	    Processor Exceptions Handlers                         */
 /******************************************************************************/
@@ -39,4 +39,9 @@ void SysTick_Handler(void)
 #ifdef USE_RTOS_SYSTICK
 	osSystickHandler();
 #endif
+}
+
+void TIM1_UP_TIM10_IRQHandler (void)
+{
+	HAL_TIM_IRQHandler(&htim1);
 }

@@ -52,7 +52,7 @@ int main(void)
 		//pulse = calculate_period(ADC_val);
 		//timer_set_compare(TIMER_1, pulse);
 		my_lcd_draw_digit_at_line(counter, 2, BLACK, 4, WHITE);
-		utils_delay_ms(10000);
+		utils_delay_ms(1000);
 		counter++;
 
 
