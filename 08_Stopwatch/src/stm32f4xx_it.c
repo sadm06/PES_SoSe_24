@@ -45,3 +45,17 @@ void TIM1_UP_TIM10_IRQHandler (void)
 {
 	HAL_TIM_IRQHandler(&htim1);
 }
+
+
+void EXTI0_IRQHandler (void)
+{
+	EXTI_HandleTypeDef hexti;
+	HAL_EXTI_GetHandle(&hexti, EXTI_LINE_0);
+	if(HAL_EXTI_GetPending(&hexti, EXTI_TRIGGER_RISING))
+	{
+	HAL_GPIO_EXTI_IRQHandler(GPIO_PIN_0);
+	}
+}
+
+
+
