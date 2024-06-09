@@ -25,9 +25,11 @@
 
 
 /**
- * @brief Delays the running programme for a given time in ms.
+ * @brief Delays the running program for a given time in ms.
  * @param	t	Amount of a time in ms.
- * @rvalue None
+ * @rvalue 	None
+ * @note	Because of the size(16bit) of ARR(Auto Reload Register)
+ * 			it is only 1ms to 6500ms delay possible. (Period of Timer can be max. 65535)
  */
 void utils_delay_ms(uint32_t t) {
 

@@ -4,9 +4,8 @@
  * @author: abkc67 & sadm06
  * @version: V1.0
  * @date: 29.05.2024
- * @brief This module is used to initialize the two voltage dividers (Potis,
- *        two ADCs and DMA2 for the ADCs to get the Analog-Value of voltage dividers (Potis)
- *        by using DMA-Controllers.
+ * @brief This module is used to initialize Timer1 and Timer2 in Normal-Mode or Timer1 in Output-Compare Mode.
+ * 		  It has also functions to start Timers, to set prescaler and compare and to get current value of Timer.
  *******************************************************************************
  */
 
@@ -15,6 +14,7 @@
 
 #include "stm32f4xx.h"
 
+/* Definitions for Timer1 and Timer2 */
 #define TIMER_1 1
 #define TIMER_2 2
 

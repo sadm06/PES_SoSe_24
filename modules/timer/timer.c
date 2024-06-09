@@ -4,25 +4,22 @@
  * @author: abkc67 & sadm06
  * @version: V1.0
  * @date: 29.05.2024
- * @brief This module is used to initialize the two voltage dividers (Potis,
- *        two ADCs and DMA2 for the ADCs to get the Analog-Value of voltage dividers (Potis)
- *        by using DMA-Controllers.
+ * @brief This module is used to initialize Timer1 and Timer2 in Normal-Mode or Timer1 in Output-Compare Mode.
+ * 		  It has also functions to start Timers, to set prescaler and compare and to get current value of Timer.
  ==============================================================================
                     ##### resources used #####
-	GPIO: Like described in the port- and pin-map in potis_dma.h (#define POTIS_PORT*, POTI_PIN_1* ...)
   ==============================================================================
                      ##### Usage: #####
-    (#) Call 'potis_init_dma_start()' function to initialize the voltage dividers (Potis),ADCs and DMA
-        and to start the Conversion with DMA-Controller.
-        DMA-Controller saves only one ADC_val per voltage divider(Poti) in function given array.
-    (#) Call 'potis_init_dma_start_circular()' function to initialize the voltage dividers (Potis),ADCs and DMA
-        and to start the Conversion with DMA-Controller in ring buffer.
-        DMA-Controller saves 100 ADC_val per voltage divider(Poti) in function given array.
-    (#) Call 'potis_dma_get_value(uint8_t poti_num)' to get the ADC_val for
-    	the given voltage divider (Poti) from the Array.
-    (#) Call 'potis_dma_get_mean_value(uint8_t poti_num)' to get the mean of 100 ADC_val for
-    	the given voltage divider (Poti) from the Array.
-    (#) It is used in ContinuousMode.
+    (#) Call 'timer1_init(uint32_t divider, uint16_t period) or timer2_init(uint32_t divider, uint16_t period)'
+    	functions to initialize the Timer1 or Timer2 with the given period and divider for prescaler calculation.
+    (#) Call 'timer_start(uint8_t timer_num)' to start the given Timer.
+    (#) Call 'timer_get_value(uint8_t timer_num)' to get the current value of given Timer.
+    (#) Call 'timer1_ocu_init(uint32_t divider,uint16_t period,uint16_t pulse)' to initialize the Timer1 in Output-Value
+    	Compare PWM1 Mode with given period and divider for prescaler calculation and with compare value for pulse.
+	(#) Call 'timer_set_compare(uint8_t timer_num, uint32_t compare)' to update
+		the compare value of given timer in OC-Mode.
+	(#) Call 'timer_set_prescaler(uint8_t timer_num, uint32_t divider)' to update
+		the divider of given timer for the prescaler calculation.
   ==============================================================================
   @endverbatim
  *******************************************************************************
@@ -31,9 +28,16 @@
 #include <timer/timer.h>
 #include "stm32f4xx.h"
 
+/* definition of Handle Structure for Timer1 and Timer2 */
 static TIM_HandleTypeDef tim1_handle_struct;
 static TIM_HandleTypeDef tim2_handle_struct;
 
+/**
+ * @brief Initializes the Timer1 with given divider for Prescaler Calculation and given period
+ * @param divider Divider for Prescaler Calculation / Frequenz of Timer (10000 for 10 kHz)
+ * @parame period Maximum value, to which Timer1 counts
+ * @rvalue None
+ */
 void timer1_init(uint32_t divider, uint16_t period){
 
 	__HAL_RCC_TIM1_CLK_ENABLE();
@@ -50,6 +54,12 @@ void timer1_init(uint32_t divider, uint16_t period){
 
 }
 
+/**
+ * @brief Initializes the Timer2 with given divider for Prescaler Calculation and given period
+ * @param divider Divider for Prescaler Calculation / Frequenz of Timer (10000 for 10 kHz)
+ * @param period Maximum value, to which Timer2 counts
+ * @rvalue None
+ */
 void timer2_init(uint32_t divider, uint16_t period){
 
 	__HAL_RCC_TIM2_CLK_ENABLE();
@@ -66,6 +76,11 @@ void timer2_init(uint32_t divider, uint16_t period){
 
 }
 
+/**
+ * @brief Starts the given Timer
+ * @param timer_num The number of Timer to start
+ * @rvalue None
+ */
 void timer_start(uint8_t timer_num){
 
 	TIM_HandleTypeDef tim_handle_struct;
@@ -82,6 +97,11 @@ void timer_start(uint8_t timer_num){
 	HAL_TIM_Base_Start(&tim_handle_struct);
 }
 
+/**
+ * @brief Gets the current Count-Value of Timer
+ * @param timer_num The number of Timer, whose Count-Value will be given
+ * @rvalue Current Count-Value of given Timer
+ */
 uint16_t timer_get_value(uint8_t timer_num){
 	TIM_HandleTypeDef tim_handle_struct;
 	uint16_t time = -1;
@@ -99,6 +119,15 @@ uint16_t timer_get_value(uint8_t timer_num){
 	return time;
 }
 
+/**
+ * @brief Initializes the Timer1 in Output Compare Mode with given divider for Prescaler Calculation
+ * and given period and given Pulse for PWM1.
+ * It creates PWM Signal for dot-Segment.
+ * @param divider Divider for Prescaler Calculation / Frequenz of Timer (10000 for 10 kHz)
+ * @param period Maximum value, to which Timer1 counts
+ * @param pulse Value, on which Timer creates a PWM Signal
+ * @rvalue None
+ */
 void timer1_ocu_init(uint32_t divider,uint16_t period,uint16_t pulse){
 	timer1_init(divider,period);
 
@@ -116,6 +145,12 @@ void timer1_ocu_init(uint32_t divider,uint16_t period,uint16_t pulse){
 	HAL_TIM_OC_Start(&tim1_handle_struct, TIM_CHANNEL_2);
 }
 
+/**
+ * @brief Updates on the flight the Compare Value (Pulse) of given Timer.
+ * @param timer_num Number of Timer, whose Compare-Value will be updated
+ * @param compare New compare value, on which Timer creates PWM Signal
+ * @rvalue None
+ */
 void timer_set_compare(uint8_t timer_num, uint32_t compare){
 	TIM_HandleTypeDef tim_handle_struct;
 
@@ -130,6 +165,12 @@ void timer_set_compare(uint8_t timer_num, uint32_t compare){
 	__HAL_TIM_SET_COMPARE(&tim_handle_struct, TIM_CHANNEL_2, compare);
 }
 
+/**
+ * @brief Updates on the flight the Divider Value of Prescaler for given Timer.
+ * @param timer_num Number of Timer, whose Compare-Value will be updated
+ * @param divider New divider Value for Prescaler Calculation / Frequenz of Timer (10000 for 10 kHz)
+ * @rvalue None
+ */
 void timer_set_prescaler(uint8_t timer_num, uint32_t divider){
 	TIM_HandleTypeDef tim_handle_struct;
 

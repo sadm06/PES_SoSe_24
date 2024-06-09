@@ -4,7 +4,7 @@
   * @author		abkc67 & sadm06
   * @version 	V1.0
   * @date		13.05.2024
-  * @brief  	abgabe1 - LCD-Aufgaben
+  * @brief  	abgabe2 - DMA-Aufgaben
   ******************************************************************************
 */
 
