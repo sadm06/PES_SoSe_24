@@ -16,6 +16,7 @@
 #endif
 #include "stm32f4xx_it.h"
 
+extern TIM_HandleTypeDef htim1_light_au;
 /* Private typedef -----------------------------------------------------------*/
 /* Private define ------------------------------------------------------------*/
 /* Private macro -------------------------------------------------------------*/
@@ -39,4 +40,15 @@ void SysTick_Handler(void)
 #ifdef USE_RTOS_SYSTICK
 	osSystickHandler();
 #endif
+}
+/*
+void TIM1_UP_TIM10_IRQHandler (void)
+{
+	HAL_TIM_IRQHandler(&htim1_light_au);
+}
+*/
+
+/* Interrupt Handler for Timer2 (Treppenhaus-Automat)*/
+void TIM2_IRQHandler (void){
+	HAL_TIM_IRQHandler(&htim1_light_au);
 }

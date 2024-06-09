@@ -41,12 +41,14 @@ void SysTick_Handler(void)
 #endif
 }
 
+/* Interrupt Handler for the Timer1 - Update Interrupt */
 void TIM1_UP_TIM10_IRQHandler (void)
 {
 	HAL_TIM_IRQHandler(&htim1);
 }
 
 
+/* Interrupt Handler for EXTI0 (UserButton) */
 void EXTI0_IRQHandler (void)
 {
 	EXTI_HandleTypeDef hexti;

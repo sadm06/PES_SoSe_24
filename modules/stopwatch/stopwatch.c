@@ -28,6 +28,7 @@
 
 #include "stm32f4xx.h"
 #include <stopwatch/stopwatch.h>
+#include <light_au/light_au.h> // Additional task - automatic light of staircase
 
 /* global variables*/
 TIM_HandleTypeDef htim1;
@@ -65,11 +66,17 @@ void TIM1_init_IT(void) {
  * 		  It is called automatically.
  * @param &htim Pointer of Timer Handle Structure
  * @rvalue None
+ * @Note  For the additional task (Treppenhaus Automat), it enables the Interrupt for Timer2.
+ * 		  For the global variables header data of light_au is included.
  */
+
 void HAL_TIM_Base_MspInit(TIM_HandleTypeDef *htim) {
     if (htim->Instance == TIM1) {
         HAL_NVIC_SetPriority(TIM1_UP_TIM10_IRQn, 1, 0);
         HAL_NVIC_EnableIRQ(TIM1_UP_TIM10_IRQn);
+    } else if(htim->Instance == TIM2){
+        HAL_NVIC_SetPriority(TIM2_IRQn, 1, 1);
+        HAL_NVIC_EnableIRQ(TIM2_IRQn);
     }
 }
 
@@ -79,7 +86,14 @@ void HAL_TIM_Base_MspInit(TIM_HandleTypeDef *htim) {
  * 		  Handler calculates also minutes.
  * @param &htim Pointer of Timer Handle Structure
  * @rvalue None
+ * @Note  For the additional task (Treppenhaus Automat), it defines the Interrupt-Handler for Timer2.
+ * 		  For the global variables header data of light_au is included.
+ * 		  Timer runs on a frequency of 10 kHz. It counts up to 5000 in a second. After each update,
+ * 		  the counter value is incremented. When the value of counter is >= 59, LED will be off and
+ * 		  Timer will stop, until new press of UserButton. stopped_light_au prevents the reset of counter
+ * 		  value until timer stops.
  */
+
 void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim) {
     if (htim->Instance == TIM1) {
     	if(sec == 60){
@@ -88,7 +102,17 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim) {
     	} else {
     		sec++;
     	}
-    }
+    } else if (htim->Instance == TIM2){
+	    secondsCounter++;
+	    if (secondsCounter >= TOTAL_SECONDS)
+	    {
+	        // Light off after 59s
+	        HAL_GPIO_WritePin(GREEN_LED_PORT, GREEN_LED_PIN, GPIO_PIN_RESET);
+	        // Timer stops
+	        StopTimer();
+	        stopped_light_au = 1;
+	    }
+	}
 }
 
 /**
