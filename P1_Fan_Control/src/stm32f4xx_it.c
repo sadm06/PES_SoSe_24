@@ -40,3 +40,13 @@ void SysTick_Handler(void)
 	osSystickHandler();
 #endif
 }
+
+void EXTI9_5_IRQHandler (void)
+{
+	EXTI_HandleTypeDef hexti;
+	HAL_EXTI_GetHandle(&hexti, EXTI_LINE_6);
+	if(HAL_EXTI_GetPending(&hexti, EXTI_TRIGGER_FALLING))
+	{
+	HAL_GPIO_EXTI_IRQHandler(GPIO_PIN_6);
+	}
+}

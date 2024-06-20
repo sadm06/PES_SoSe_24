@@ -35,15 +35,15 @@ int main(void)
 	HAL_Init();
 
 	/* Initialization of user button, green led and Timer2 with Interrupt (Task: Timer(Extra),8)*/
-	//user_button_init_light_au();
-	//green_led_init();
-	//TIM2_init_IT();
+	user_button_init_light_au();
+	green_led_init();
+	TIM2_init_IT();
 
 	/* Initialization of the dot-Segment, Timer in OC-Mode and POTIs (Task: Timer,5) */
 	/* to prevent the blink effect, 500000 is used as frequency. So that eye can not recognize the blink effect. */
-	init_dot();
-	timer1_ocu_init(DIVIDER,PERIOD,PULSE);
-	potis_init();
+	//init_dot();
+	//timer1_ocu_init(DIVIDER,PERIOD,PULSE);
+	//potis_init();
 
 	/* Initialization of the LCD */
 	my_lcd_init();
@@ -53,7 +53,7 @@ int main(void)
 
 
 		/* Extra-Task Timer-8: Treppenhausautomaten*/
-		/*
+
 		time = timer_get_value_light_au();
 		my_lcd_draw_digit_at_line(time, 2, BLACK, 2, WHITE);
 
@@ -70,14 +70,14 @@ int main(void)
 		 else if (HAL_GPIO_ReadPin(USER_BUTTON_PORT, USER_BUTTON_PIN) == GPIO_PIN_RESET && stopped_light_au == 1)
 		 {
 		    buttonPressed = 0; // Reset Button State
-		 } */
+		 }
 
 		/* sets pulse of dot-Segment to change the brightness (Task: Timer,5) */
-
+		/*
 		ADC_val = potis_get_value(POTI_1);
 		pulse = calculate_period(ADC_val);
 		timer_set_compare(TIMER_1, pulse);
-
+		 */
 
 		/* new utils_delay_ms() function with timer (from 1ms to 6,5s) (Task: Timer,7) */
 

@@ -31,15 +31,15 @@ extern volatile int round_cnt;
 extern volatile int rounds[5][3];
 extern volatile int i;
 
+
 /* Function prototypes for TIMER-Interrupt */
 void TIM1_init_IT(void);
-void HAL_TIM_Base_MspInit(TIM_HandleTypeDef *htim);
-void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim);
+
 
 /* Function prototypes for EXTI-UserButton */
 void user_button_init(void);
 void user_button_EXTI_init(void);
-void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin);
+
 
 
 #endif /* STOPWATCH_STOPWATCH_H_ */
