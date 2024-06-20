@@ -8,9 +8,9 @@
 #include <fan/fan.h>
 #include "stm32f4xx.h"
 
-volatile uint16_t counter_tacho = 0;
+volatile uint32_t counter_value = 0;
 volatile int fan_tacho_firsIT = 0;
-volatile uint16_t fan_rpm = 0;
+volatile uint32_t fan_rpm = 0;
 
 void fan_pwm_port_init(void){
 	__HAL_RCC_GPIOE_CLK_ENABLE();
@@ -44,8 +44,3 @@ void fan_tacho_EXTI_init(void) {
 	HAL_NVIC_EnableIRQ(EXTI9_5_IRQn);
 }
 
-void fan_calculate_rpm(uint16_t value){
-	double t = value/PERIOD;
-	double rpm = 60/(2*t);
-	fan_rpm = (uint16_t)rpm;
-}

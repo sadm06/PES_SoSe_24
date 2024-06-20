@@ -13,17 +13,18 @@
 #include <timer/timer.h>
 #include <my_lcd/my_lcd.h>
 #include "stm32f4xx.h"
-#define TIMER_FREQ 2500000
-#define PERIOD_T9 100
-#define PULSE 50
-
+#define TIMER9_FREQ 25000000
+#define PERIOD_T9 1000
+#define PULSE 500
+#define DELAY 1000
 
 int main(void)
 {
 	HAL_Init();
 
 	fan_pwm_port_init();
-	timer9_ocu_init(TIMER_FREQ,PERIOD_T9,PULSE);
+	timer9_ocu_init(TIMER9_FREQ,PERIOD_T9,PULSE);
+	HAL_Delay(DELAY);
 	fan_tacho_port_init();
 	fan_tacho_EXTI_init();
 
@@ -35,6 +36,6 @@ int main(void)
 
 
 	while(1) {
-		my_lcd_draw_digit_at_line(counter_tacho, 2, BLACK, 4, WHITE);
+		my_lcd_draw_digit_at_line(fan_rpm, 2, BLACK, 4, WHITE);
 	}
 }

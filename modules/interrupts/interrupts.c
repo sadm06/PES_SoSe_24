@@ -11,8 +11,9 @@
 #include <stopwatch/stopwatch.h>
 #include <light_au/light_au.h>
 #include <fan/fan.h>
+#include <median/median.h>
 
-#define TIMER_FREQ 10000
+#define TIMER1_FREQ 10000
 #define PERIOD_T1 10000
 /**
  * @brief Initializes the Timer1 Update Interrupt and enables it.
@@ -97,12 +98,13 @@ void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin){
 		break;
 	case GPIO_PIN_6:
 		if(fan_tacho_firsIT == 0){
-			timer1_init(10000,10000);
+			timer1_init(TIMER1_FREQ,PERIOD_T1);
 			timer_start(TIMER_1);
 			fan_tacho_firsIT = 1;
 		} else {
-			counter_tacho = timer_get_value(TIMER_1);
-			counter_tacho = (uint16_t)(60/(2*((double)counter_tacho/10000)));
+			counter_value = timer_get_value(TIMER_1);
+			fan_rpm = (uint32_t)(60.0/(2.0*((double)counter_value/(double)PERIOD_T1)));
+			fan_rpm = median_get_median(fan_rpm);
 			timer_stop(TIMER_1);
 			fan_tacho_firsIT = 0;
 		}
