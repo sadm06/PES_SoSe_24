@@ -26,6 +26,7 @@ void timer_start(uint8_t timer_num);
 void timer_stop(uint8_t timer_num);
 void timer1_ocu_init(uint32_t divider,uint16_t period,uint16_t pulse);
 void timer9_ocu_init(uint32_t divider,uint16_t period,uint16_t pulse);
+void timer9_set_compare(uint32_t compare);
 void timer_set_compare(uint8_t timer_num, uint32_t compare);
 void timer_set_prescaler(uint8_t timer_num, uint32_t divider);
 uint16_t timer_get_value(uint8_t timer_num);

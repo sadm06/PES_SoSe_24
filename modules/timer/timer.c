@@ -195,6 +195,10 @@ void timer9_ocu_init(uint32_t divider,uint16_t period,uint16_t pulse){
 	HAL_TIM_OC_Start(&tim9_handle_struct, TIM_CHANNEL_1);
 }
 
+void timer9_set_compare(uint32_t compare){
+	__HAL_TIM_SET_COMPARE(&tim9_handle_struct, TIM_CHANNEL_1, compare);
+}
+
 /**
  * @brief Updates on the flight the Compare Value (Pulse) of given Timer.
  * @param timer_num Number of Timer, whose Compare-Value will be updated
