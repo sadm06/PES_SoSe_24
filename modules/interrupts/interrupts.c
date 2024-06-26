@@ -13,8 +13,8 @@
 #include <fan/fan.h>
 #include <median/median.h>
 
-#define TIMER1_FREQ 10000
-#define PERIOD_T1 10000
+#define TIMER1_FREQ 50000//10000
+#define PERIOD_T1 50000//10000
 /**
  * @brief Initializes the Timer1 Update Interrupt and enables it.
  * 		  It is called automatically.

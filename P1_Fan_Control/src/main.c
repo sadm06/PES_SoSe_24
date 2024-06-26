@@ -43,12 +43,8 @@ int main(void)
 	last_time = HAL_GetTick();
 	while(1) {
 
-		my_lcd_draw_digit_at_line((uint32_t)Ta, 2, BLACK, 2, WHITE);
-
 		ADC_val = potis_dma_get_mean_value(POTI_1);
 		fan_controller_setpoint = calculate_setpoint(ADC_val);
-		my_lcd_draw_digit_at_line((uint32_t)integral, 4, BLACK, 2, WHITE);
-		my_lcd_draw_digit_at_line((uint32_t)control_signal, 6, BLACK, 2, WHITE);
 		my_lcd_draw_digit_at_line((uint32_t)fan_controller_setpoint, 8, BLACK, 2, WHITE);
 		my_lcd_draw_digit_at_line(fan_rpm, 10, BLACK, 2, WHITE);
 		current_time = HAL_GetTick();
@@ -56,7 +52,7 @@ int main(void)
 		last_time = current_time;
 
 		PI_Controller((float)fan_rpm);
-		HAL_Delay(100);
+		HAL_Delay(150);
 	}
 }
 

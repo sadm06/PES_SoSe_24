@@ -16,8 +16,10 @@
 #define MIN_RPM 500
 #define MAX_RPM 3000
 #define ADC_MAX_VAL 4095
-#define Kp 0.60
-#define Ki 20.0
+#define Kp 0.6 //0.8
+#define Ki 20.0 //28.0
+#define MIN_PWM 13.0  // Anfangswerte für PWM-Grenzen
+#define MAX_PWM 99.0
 
 extern volatile uint32_t counter_value;
 extern volatile int fan_tacho_firsIT;

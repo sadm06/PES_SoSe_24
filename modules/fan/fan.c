@@ -16,7 +16,6 @@ volatile float fan_controller_setpoint = 0.0;
 volatile float integral = 0.0;
 volatile float Ta = 0.01;
 volatile float control_signal = 0.0;
-
 void fan_pwm_port_init(void){
 	__HAL_RCC_GPIOE_CLK_ENABLE();
 
@@ -52,6 +51,8 @@ void fan_tacho_EXTI_init(void) {
 float fan_rpm_calculate(uint16_t counter_value, uint16_t timer_period){
 	float fan_rpm = 0.0;
 	fan_rpm = (60.0/(2.0*((float)counter_value/(float)timer_period)));
+	//if(fan_rpm > MAX_RPM) fan_rpm = (float)MAX_RPM;
+	//if(fan_rpm < MIN_RPM) fan_rpm = (float)MIN_RPM;
 	return fan_rpm;
 }
 
@@ -67,21 +68,21 @@ void PI_Controller(float measured_rpm){
 	    integral += error * Ta;
 
 	    // Begrenzen des Integrals, um Windup zu vermeiden
-	    if (integral > (99-14) / Ki) integral = (99-14) / Ki;
+	    if (integral > (MAX_PWM - MIN_PWM) / Ki) integral = (MAX_PWM - MIN_PWM) / Ki;
 	    if (integral < 0) integral = 0;
 
 		control_signal = Kp*error + Ki*integral;
 
-	    if (control_signal > 99){
-	    	control_signal = 99;
+	    if (control_signal > MAX_PWM){
+	    	control_signal = MAX_PWM;
 	    	integral = integral - error;
-	    } else if (control_signal < 14) {
-	    	control_signal = 14;
+	    } else if (control_signal < MIN_PWM) {
+	    	control_signal = MIN_PWM;
 	    	integral = integral - error;
 	    }
 
 	    // PWM-Duty-Cycle aktualisieren (Konvertierung in PWM-Wert)
-	    uint32_t pwm_value = (uint32_t) (99-control_signal);
+	    uint32_t pwm_value = (uint32_t) (99.0-control_signal);
 	    // PWM-Duty-Cycle aktualisieren
 	    timer9_set_compare(pwm_value);
 
