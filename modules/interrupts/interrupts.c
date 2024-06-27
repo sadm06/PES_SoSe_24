@@ -130,14 +130,15 @@ void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin){
 		break;
 	case GPIO_PIN_6:
 		if(fan_tacho_firsIT == 0){
-			timer1_init(TIMER1_FREQ,PERIOD_T1);
-			timer_start(TIMER_1);
+			timer_reset(TIMER_1);
+			//timer1_init(TIMER1_FREQ,PERIOD_T1);
+			//timer_start(TIMER_1);
 			fan_tacho_firsIT = 1;
 		} else {
 			counter_value = timer_get_value(TIMER_1);
 			fan_rpm = (uint32_t)fan_rpm_calculate(counter_value, PERIOD_T1);
 			fan_rpm = median_get_median(fan_rpm);
-			timer_stop(TIMER_1);
+			//timer_reset(TIMER_1);
 			fan_tacho_firsIT = 0;
 		}
 

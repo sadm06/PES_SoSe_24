@@ -23,7 +23,7 @@ void timer1_init(uint32_t divider, uint16_t period);
 void timer2_init(uint32_t divider, uint16_t period);
 void timer9_init(uint32_t divider, uint16_t period);
 void timer_start(uint8_t timer_num);
-void timer_stop(uint8_t timer_num);
+void timer_reset(uint8_t timer_num);
 void timer1_ocu_init(uint32_t divider,uint16_t period,uint16_t pulse);
 void timer9_ocu_init(uint32_t divider,uint16_t period,uint16_t pulse);
 void timer9_set_compare(uint32_t compare);

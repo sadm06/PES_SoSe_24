@@ -13,6 +13,7 @@
 #include <interrupts/interrupts.h>
 #include <timer/timer.h>
 #include <my_lcd/my_lcd.h>
+#include <lcd/lcd.h>
 #include <potis_dma/potis_dma.h>
 #include "stm32f4xx.h"
 
@@ -21,6 +22,9 @@
 #define PERIOD_T9 100
 #define PULSE 99
 #define DELAY 1000
+#define TIMER1_FREQ 50000
+#define PERIOD_T1 50000
+
 
 /* Variables */
 volatile uint32_t ADC_val;
@@ -36,6 +40,8 @@ int main(void)
 
 	/* initializes Timer-9 with given Frequency, Period and Compare Value for PWM */
 	timer9_ocu_init(TIMER9_FREQ,PERIOD_T9,PULSE);
+	timer1_init(TIMER1_FREQ,PERIOD_T1);
+	timer_start(TIMER_1);
 
 	/* Delay until fan completely initialized with given pulse */
 	HAL_Delay(DELAY);
@@ -49,6 +55,7 @@ int main(void)
 
 	/* Initialization of the LCD */
 	my_lcd_init();
+	lcd_init();
 
 	/* First Ta*/
 	last_time = HAL_GetTick();
@@ -60,8 +67,10 @@ int main(void)
 		fan_controller_setpoint = calculate_setpoint(ADC_val);
 
 		/* Shows on display "should" and "is" Value of RPM */
+		lcd_draw_text_at_line("Sollwert", 6, BLACK, 2, WHITE);
 		my_lcd_draw_digit_at_line((uint32_t)fan_controller_setpoint, 8, BLACK, 2, WHITE);
-		my_lcd_draw_digit_at_line(fan_rpm, 10, BLACK, 2, WHITE);
+		lcd_draw_text_at_line("Istwert", 10, BLACK, 2, WHITE);
+		my_lcd_draw_digit_at_line(fan_rpm, 12, BLACK, 2, WHITE);
 
 		/* Get Ta */
 		current_time = HAL_GetTick();
@@ -70,7 +79,6 @@ int main(void)
 
 		/* Controlling with PI-Controller */
 		PI_Controller((float)fan_rpm);
-		HAL_Delay(150);
 	}
 }
 

@@ -114,7 +114,12 @@ void timer_start(uint8_t timer_num){
 	HAL_TIM_Base_Start(&tim_handle_struct);
 }
 
-void timer_stop(uint8_t timer_num){
+/**
+ * @brief Resets the given Timer
+ * @param timer_num The number of Timer to start
+ * @rvalue None
+ */
+void timer_reset(uint8_t timer_num){
 	TIM_HandleTypeDef tim_handle_struct;
 
 	switch(timer_num) {
@@ -127,7 +132,7 @@ void timer_stop(uint8_t timer_num){
 	}
 
 	__HAL_TIM_SET_COUNTER(&tim_handle_struct, 0);
-	HAL_TIM_Base_Stop(&tim_handle_struct);
+	//HAL_TIM_Base_Stop(&tim_handle_struct);
 
 }
 /**

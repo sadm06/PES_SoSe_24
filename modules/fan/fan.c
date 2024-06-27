@@ -104,8 +104,8 @@ void PI_Controller(float measured_rpm){
 		float error = fan_controller_setpoint - measured_rpm;
 
 	    // Error-Limiting
-	    if (error > 100.0) error = 100.0;
-	    if (error < -100.0) error = -100.0;
+	    //if (error > 100.0) error = 100.0;
+	    //if (error < -100.0) error = -100.0;
 
 	    integral += error * Ta;
 
@@ -113,7 +113,7 @@ void PI_Controller(float measured_rpm){
 	    if (integral > (MAX_PWM - MIN_PWM) / Ki) integral = (MAX_PWM - MIN_PWM) / Ki;
 	    if (integral < 0) integral = 0;
 
-		control_signal = Kp*error + Ki*integral;
+		control_signal = Kp*error + Ki * integral;
 
 	    if (control_signal > MAX_PWM){
 	    	control_signal = MAX_PWM;

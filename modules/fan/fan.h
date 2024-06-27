@@ -29,8 +29,8 @@
 #define MAX_PWM 99.0
 
 /* Fan-Controling P-Term and I-Term  */
-#define Kp 0.60 //0.8
-#define Ki 17.0 //28.0
+#define Kp 0.2 //0.8
+#define Ki 0.05 //28.0
 
 /* Others */
 #define ADC_MAX_VAL 4095
