@@ -21,7 +21,8 @@
 #include <timer/timer.h>
 #include "stm32f4xx.h"
 
-#define DIVIDER 10000
+#define DIVIDER_ms 10000
+#define DIVIDER_us 1000000
 
 
 /**
@@ -33,13 +34,47 @@
  */
 void utils_delay_ms(uint32_t t) {
 
-	timer1_init(DIVIDER,(t*10));
+	timer1_init(DIVIDER_ms,(t*10));
 	timer_start(TIMER_1);
 
-	while(timer_get_value(TIMER_1) < (t*10)-1){
+	while(timer_get_value(TIMER_1) < (t*10)){
 
 	}
 
+}
+
+/**
+ * @brief Delays the running program for a given time in us.
+ * @param	us	Amount of a time in us.
+ * @rvalue 	None
+ */
+void utils_delay_us(uint32_t us) {
+
+    uint32_t start = DWT->CYCCNT;
+    uint32_t ticks = us * (HAL_RCC_GetHCLKFreq() / 1000000);
+    while ((DWT->CYCCNT - start) < ticks);
+}
+
+/**
+ * @brief  Initializes the Data Watchpoint and Trace (DWT) unit.
+ *
+ * This function enables the cycle counter of the DWT unit. The cycle counter
+ * can be used for precise timing measurements. The function checks if the
+ * DWT unit is available and enables it if necessary, then resets and starts
+ * the cycle counter.
+ *
+ * @param  None
+ * @retval None
+ */
+void DWT_Init(void) {
+    // Prüfen, ob DWT vorhanden ist und freigeben
+    if (!(CoreDebug->DEMCR & CoreDebug_DEMCR_TRCENA_Msk)) {
+        CoreDebug->DEMCR |= CoreDebug_DEMCR_TRCENA_Msk;
+    }
+    // Zähler zurücksetzen
+    DWT->CYCCNT = 0;
+    // Zähler aktivieren
+    DWT->CTRL |= DWT_CTRL_CYCCNTENA_Msk;
 }
 
 /**

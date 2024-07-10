@@ -16,6 +16,8 @@
 
 /* Function prototypes */
 void utils_delay_ms(uint32_t t);
+void utils_delay_us(uint32_t us);
+void DWT_Init(void);
 void utils_gpio_port_write(GPIO_TypeDef* GPIOx, uint16_t pattern);
 uint16_t utils_gpio_port_read(GPIO_TypeDef* GPIOx);
 

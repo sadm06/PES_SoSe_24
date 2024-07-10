@@ -49,9 +49,9 @@ void my_lcd_init(void) {
  * 						so that only buffers of the required size are created.
  */
 void my_lcd_draw_digit_at_line(uint32_t number, uint8_t line, uint16_t color, uint16_t size, uint16_t background_color){
-	int required_size = snprintf(NULL, 0, "%d", number);
+	int required_size = snprintf(NULL, 0, "%lu", number);
 	char buff[required_size+1];
-	sprintf(buff, "%5ld", number);
+	sprintf(buff, "%5lu", number);
 	lcd_draw_text_at_line(buff, line, color, size, background_color);
 }
 

@@ -1,31 +1,37 @@
 /**
   ******************************************************************************
   * @file    	main.c
-  * @author		Florian von Zabiensky
+  * @author		abkc67 & sadm06
   * @version 	V1.0
-  * @date		14.03.2019
-  * @brief  	Template using the LCD
+  * @date		05.07.2024
+  * @brief      Project-2 / Weather Station
   ******************************************************************************
 */
 
-
-#include <lcd/lcd.h>
+#include <env_sensor/env_sensor.h>
+#include <my_lcd/my_lcd.h>
 #include "stm32f4xx.h"
 
 
 int main(void)
 {
+
 	HAL_Init();
 
-	/* Initialization of the LCD */
-	lcd_init();
+	/* initializes I2C1-Periphery */
+	MX_I2C1_Init();
 
-	/* Draw text to LCD */
-	lcd_draw_text_at_line("   Hello World!", 4, BLACK, 2, WHITE);
-	lcd_draw_text_at_line("    Welcome to", 6, BLACK, 2, WHITE);
-	lcd_draw_text_at_line("       PES", 7, BLACK, 2, WHITE);
+	/* initializes and configures env_sensor */
+	env_sensor_init();
+	env_sensor_config();
+
+	/* initializes LCD */
+    my_lcd_init();
 
 	while(1) {
 
+		/* retrieves sensor data and shows on display */
+		get_env_sensor_data();
+		HAL_Delay(1000);
 	}
 }
