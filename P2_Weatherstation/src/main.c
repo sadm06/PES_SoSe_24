@@ -32,6 +32,6 @@ int main(void)
 
 		/* retrieves sensor data and shows on display */
 		get_env_sensor_data();
-		HAL_Delay(1000);
+		//HAL_Delay(1000);
 	}
 }

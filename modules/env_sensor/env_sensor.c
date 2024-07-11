@@ -193,6 +193,7 @@ void env_sensor_config(void){
 	settings.osr_t = BME280_OVERSAMPLING_2X;
 	settings.filter = BME280_FILTER_COEFF_16;
 
+
     // Apply the settings to the BME280 sensor
 	int8_t result = bme280_set_sensor_settings(BME280_SEL_ALL_SETTINGS, &settings, &dev);
 	if (result != BME280_OK) {
