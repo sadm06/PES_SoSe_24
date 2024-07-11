@@ -22,11 +22,11 @@
 #define DEV_ADDR BME280_I2C_ADDR_PRIM
 #define I2C_CLOCK_SPEED 100000
 
+
 /* Function prototypes */
 void MX_I2C1_Init(void);
 void env_sensor_init(void);
 void env_sensor_config(void);
 void get_env_sensor_data(void);
-
 
 #endif /* ENV_SENSOR_ENV_SENSOR_H_ */
